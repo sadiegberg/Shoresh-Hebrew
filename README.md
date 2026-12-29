@@ -6,9 +6,9 @@ There is nothing to install, no account and no build step. The tabs, buttons and
 
 ![Crossword on a computer](docs/crossword.png)
 
-| Verbs | Daily lesson |
-| --- | --- |
-| ![Verb page](docs/verbs.png) | ![Daily lesson](docs/learn.png) |
+| Verbs | Words | Daily lesson |
+| --- | --- | --- |
+| ![Verb page](docs/verbs.png) | ![Words tab](docs/words.png) | ![Daily lesson](docs/learn.png) |
 
 ## Contents
 
@@ -31,6 +31,13 @@ There is nothing to install, no account and no build step. The tabs, buttons and
 - Search in English (`run` or `running`), in Hebrew, or by sound (for example `katavti`). You can also filter by verb pattern (binyan).
 - Every form shows its spelling and its pronunciation in English letters, with the stressed part underlined. Vowel marks and English letters can be switched off.
 - Tap a form to hear it.
+
+### Words / מילים
+
+- 674 words, each with its Hebrew spelling, English meaning and pronunciation, with the stressed part underlined.
+- Search in English, in Hebrew or by sound (for example `me'il`).
+- Browse by topic, such as clothes, food, places or travel and vehicles, and by level.
+- Tap a word to hear it.
 
 ### Saved / שמורים
 
@@ -120,8 +127,8 @@ Speech comes from the Hebrew voice on your device, so the quality varies. If you
 | File | What it is |
 | --- | --- |
 | `index.html` | Page, styles, verb search, saved verbs and practice |
-| `extra.js` | Learn, Journal and Crossword |
-| `content.js` | Lesson sentences, journal ideas and crossword words |
+| `extra.js` | Words, Learn, Journal and Crossword |
+| `content.js` | Lesson sentences, journal ideas, words, pronunciations and topics |
 | `verbs.json` | Verb data used by the app, generated |
 | `build/build.py` | Makes `verbs.json` from the source data |
 | `build/check.py` | Looks for suspicious verb forms |
@@ -137,8 +144,9 @@ Edit `content.js`, then reload the page.
 
 - `SETS` holds the lesson topics and sentences. `{man|woman}` marks words that change with the speaker.
 - `PROMPTS` holds the journal ideas.
-- `NOUNS` holds crossword words that are beginner level, unless they are also listed in `MOVE_UP`, which makes them intermediate.
+- `NOUNS` holds words, for the Words tab and the crossword, that are beginner level, unless they are also listed in `MOVE_UP`, which makes them intermediate.
 - `WORDS2` holds intermediate words and `WORDS3` holds advanced words, written as `Hebrew=English` and separated by `;`.
+- `SOUNDS` holds how each word is pronounced, with the stressed part between stars. `TOPICS` puts words into topics. `SAY_AS` adds vowel marks for words a voice could misread.
 - `EASY_VERBS` and `HARD_VERBS` set the level of verbs, using the IDs in `verbs.json`.
 
 The colors are at the top of the styles in `index.html`, in the `:root` rule. The app follows your device's light or dark setting.

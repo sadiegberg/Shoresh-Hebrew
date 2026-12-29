@@ -1,4 +1,4 @@
-// Learn, Journal and Crossword tabs. A is the app: {esc,L,say,today,st,save,go,verbs,bare}
+// Words, Learn, Journal and Crossword tabs. A is the app: {esc,L,say,today,st,save,go,verbs,bare}
 const Extra=A=>{
 const $=i=>document.getElementById(i),{esc,L}=A;
 let db=null;
@@ -134,9 +134,22 @@ document.addEventListener('keydown',e=>{if(open!='crossword'||e.ctrlKey||e.metaK
   if(m){e.preventDefault();do{r+=m[0];c+=m[1]}while(r>=0&&c>=0&&r<N&&c<N&&!gridAt[r+','+c]);if(gridAt[r+','+c]){at=r+','+c;const d=m[0]?1:0;if(wordAt(at,d))dir=d;paint()}return}
   const h=/^[א-ת]$/.test(k)?k:LAT[k.toLowerCase()];if(h){e.preventDefault();letter(h)}});
 
+/* ================= Words ================= */
+const sounds=Object.fromEntries(SOUNDS.split(';').map(x=>x.split('='))),sayAs=Object.fromEntries(SAY_AS.split(';').map(x=>x.split('=')));
+const words=[...NOUNS.map(x=>[...x,MOVE_UP.includes(x[0])?'mid':'easy']),...WORDS2.map(x=>[...x,'mid']),...WORDS3.map(x=>[...x,'hard'])].map(([he,en,lv])=>({he,en,lv,tr:sounds[he]||''})).sort((a,b)=>a.en.replace(/^a /,'').localeCompare(b.en.replace(/^a /,''),'en',{ignorePunctuation:true}));
+const topics=TOPICS.map(t=>({en:t[0],he:t[1],set:new Set(t[2].split(','))}));topics.push({en:'Everyday words',he:'מילים יומיומיות',set:new Set(words.map(w=>w.he).filter(h=>!topics.some(t=>t.set.has(h))))});
+const letters=s=>s.toLowerCase().replace(/[^a-z\u05d0-\u05ea ]/g,'');
+let wq='',wt='',wl='';
+function drawWords(){$('words').innerHTML=`<div class="wtools"><input id="wq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search words" placeholder="Search / חיפוש: coat, מעיל, me'il" value="${esc(wq)}"><select id="wt" aria-label="Topic"><option value="">All topics / כל הנושאים</option>${topics.map((t,i)=>`<option value="${i}"${wt===String(i)?' selected':''}>${t.en} / ${t.he}</option>`).join('')}</select><div class="levels" role="group" aria-label="Level">${[['','All','הכול'],...LEVELS].map(l=>`<button data-wl="${l[0]}" aria-pressed="${l[0]==wl}">${L(l[1],l[2])}</button>`).join('')}</div></div><div id="wlist"></div>`;wordList()}
+function wordList(){const raw=wq.trim().toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/^(a|an|the) /,''),q=letters(raw);
+  const rank=w=>{if(!raw)return 1;const e=w.en.toLowerCase(),h=letters(w.he),t=letters(w.tr);if(e.split(/, | \(/).includes(raw)||q&&(h==q||t==q))return 3;if(e.startsWith(raw))return 2;return(' '+e).includes(' '+raw)||q.length>1&&(h.includes(q)||t.startsWith(q))?1:0};
+  const hit=words.map((w,i)=>[w,i,(!wl||w.lv==wl)&&(!wt||topics[wt].set.has(w.he))?rank(w):0]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]);
+  $('wlist').innerHTML=hit.length?`<p class="note">${hit.length} ${hit.length==1?'word':'words'}. Tap one to hear it. The underlined part is stressed.</p><div class="forms">${hit.map(([w,i])=>`<button class="form" data-word="${i}"><small>${esc(w.en)}</small><span lang="he">${esc(w.he)}</span><span class="tr">${esc(w.tr).replace(/\*([^*]*)\*/g,'<b>$1</b>')}</span></button>`).join('')}</div>`:`<p class="note">No word found. Try a shorter word${wt||wl?', or choose All topics and All':''}. Action words such as “run” are in the Verbs tab.</p>`}
+
 /* ================= Events ================= */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!open||!b.closest('#'+open))return;const d=b.dataset;
   if(d.key!==undefined)return open=='crossword'?letter(d.key):type(d.key);
+  if(open=='words'){if(d.word){const w=words[d.word];A.say(sayAs[w.he]||w.he,b)}else if(d.wl!==undefined){wl=d.wl;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));wordList();$('wlist').scrollTop=0}return}
   if(open=='learn'){if(d.step)return startStep(d.step);if(d.set!==undefined){learn.v.set=+d.set;learn.save();return drawLearn()}
     if(d.tile!==undefined&&L1.ok!==true){L1.put.push(+d.tile);if(L1.put.length==L1.words.length){L1.ok=L1.put.every((w,i)=>L1.words[w]==L1.words[i]);if(L1.ok)A.say(sent(L1.items[L1.i]).he)}return drawLearn()}
     if(d.put!==undefined&&L1.ok!==true){L1.put.splice(+d.put,1);L1.ok=null;return drawLearn()}
@@ -152,7 +165,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
       case'prev':return toWord(P().words[(i+n-1)%n]);case'nextw':return toWord(P().words[(i+1)%n]);
       case'cnew':if(Object.keys(P().fill).length&&!P().won&&!b.dataset.sure){b.dataset.sure=1;b.innerHTML=L('Tap again to clear this one','ללחוץ שוב למחיקה');return}return newCross()}}});
 document.addEventListener('focusin',e=>{if(/^(ntitle|nbody)$/.test(e.target.id))last=e.target});
-document.addEventListener('input',e=>{const i=e.target.id;if(i=='nq'){nq=e.target.value;noteList()}else if(i=='ntitle'||i=='nbody'){notes[cur][i=='ntitle'?'title':'body']=e.target.value;touch(cur);noteList()}});
-document.addEventListener('change',e=>{if(e.target.id=='lme'){A.st().p.me=e.target.value;A.save();drawLearn()}});
-return{show(v){open=v;if(v=='learn')drawLearn();if(v=='journal')drawJournal();if(v=='crossword')drawCross()},hide(){open=''},connect(d){db=d;learn.connect();cw.connect();watchNotes()},
-  snap:()=>({cur,kbOn}),restore(s){if(s){cur=s.cur||null;kbOn=!!s.kbOn}}}};
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='wq'){wq=e.target.value;wordList();$('wlist').scrollTop=0}else if(i=='nq'){nq=e.target.value;noteList()}else if(i=='ntitle'||i=='nbody'){notes[cur][i=='ntitle'?'title':'body']=e.target.value;touch(cur);noteList()}});
+document.addEventListener('change',e=>{if(e.target.id=='wt'){wt=e.target.value;wordList();$('wlist').scrollTop=0}if(e.target.id=='lme'){A.st().p.me=e.target.value;A.save();drawLearn()}});
+return{show(v){open=v;if(v=='words')drawWords();if(v=='learn')drawLearn();if(v=='journal')drawJournal();if(v=='crossword')drawCross()},hide(){open=''},connect(d){db=d;learn.connect();cw.connect();watchNotes()},
+  snap:()=>({cur,kbOn,wq,wt,wl}),restore(s){if(s){cur=s.cur||null;kbOn=!!s.kbOn;wq=s.wq||'';wt=s.wt||'';wl=s.wl||''}}}};
