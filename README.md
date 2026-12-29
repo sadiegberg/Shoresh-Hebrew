@@ -49,7 +49,7 @@ A lesson of about 20 minutes with four steps:
 3. **Build the sentence:** put the Hebrew words in order.
 4. **Write your own:** use what you practised in the journal.
 
-There are 49 sentences in 8 topics. The method rests on two well-supported ideas: recalling something from memory, and spacing out reviews.
+There are 59 sentences in 9 topics. The method rests on two well-supported ideas: recalling something from memory, and spacing out reviews.
 
 ### Journal / יומן
 
