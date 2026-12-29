@@ -185,6 +185,7 @@ function find(){const raw=bare($('q').value.trim().toLowerCase()).replace(/^to /
     else{const e=v.en.toLowerCase(),w=e.split(/[^a-z']+/);
       if(e.split(/[,;(]/).some(y=>y.trim()==raw))s=e.startsWith(raw)?100:95;else if(w.includes(raw))s=80;else if(raw.length>1&&(w.some(y=>y.startsWith(raw))||e.includes(' '+raw)||e.startsWith(raw)))s=60;
       if(q.length>2)v.x.forEach((x,k)=>{if(!x)return;const c=x[2]==q?90:x[2].startsWith(q)?45:0;if(c>s){s=c;m=k}})}
+    if(v.id==768&&raw=='took'){s=100;m=6} // irregular past: show "I took"
     if(s)out.push([v,m,s+v.c*5])}
   return out.sort((x,y)=>y[2]-x[2])}
 function list(){hits=find();const box=$('rows');
