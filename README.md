@@ -27,8 +27,8 @@ There is nothing to install, no account and no build step. The tabs, buttons and
 
 ### Verbs / פעלים
 
-- 1,027 verbs with 26,122 forms: present, past, future, command and infinitive, where the verb has them.
-- Search in English, in Hebrew, or by sound (for example `katavti`). You can also filter by verb pattern (binyan).
+- 1,030 verbs with 26,200 forms: present, past, future, command and infinitive, where the verb has them.
+- Search in English (`run` or `running`), in Hebrew, or by sound (for example `katavti`). You can also filter by verb pattern (binyan).
 - Every form shows its spelling and its pronunciation in English letters, with the stressed part underlined. Vowel marks and English letters can be switched off.
 - Tap a form to hear it.
 
@@ -49,7 +49,7 @@ A lesson of about 20 minutes with four steps:
 3. **Build the sentence:** put the Hebrew words in order.
 4. **Write your own:** use what you practised in the journal.
 
-There are 59 sentences in 9 topics. The method rests on two well-supported ideas: recalling something from memory, and spacing out reviews.
+There are 87 sentences in 12 topics. The method rests on two well-supported ideas: recalling something from memory, and spacing out reviews.
 
 ### Journal / יומן
 
@@ -68,7 +68,7 @@ Write notes in Hebrew, English or both. Notes save as you type and can be search
 | Advanced / מתקדמים | poetry, engineer, cottage, canned food |
 
 - Letters keep their regular shape at the end of a word, so type `מ` rather than `ם`.
-- Two numbers after a clue, such as `(4, 6)`, mean two words typed with no space.
+- Two numbers after a clue, such as `(4, 6)`, mean two words typed with no space. Skip apostrophes, as in `ג'ינס`.
 - You can use the on-screen keyboard or a real one. On an English keyboard the keys follow the Israeli layout, so `T` types `א`.
 - **Check** marks wrong letters. **Show letter** and **Show word** give help.
 
@@ -169,7 +169,7 @@ python3 check.py
 
 ## Credits and licensing
 
-- Verb conjugations come from [UniMorph Hebrew](https://github.com/unimorph/heb), drawn from [Wiktionary](https://www.wiktionary.org/), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They were changed for this project: errors were corrected, 33 verbs were added, and meanings and pronunciations were added.
+- Verb conjugations come from [UniMorph Hebrew](https://github.com/unimorph/heb), drawn from [Wiktionary](https://www.wiktionary.org/), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They were changed for this project: errors were corrected, 36 verbs were added, and meanings and pronunciations were added.
 - `verbs.json` and the `.tsv` files are therefore shared under CC BY-SA 3.0. If you reuse them, keep this credit and the same license.
 - No license has been chosen for the rest of the code, so by default all rights are reserved.
 - The idea was inspired by [Pealim](https://www.pealim.com/). This is a separate project, not connected with Pealim, and it uses none of Pealim's data or code.

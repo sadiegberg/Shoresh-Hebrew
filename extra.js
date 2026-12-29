@@ -17,7 +17,7 @@ function record(name,init,changed){const key='shoresh-'+name,o={v:load(key,{t:0,
 const ROWS=['קראטופ','שדגכעיחל','זסבהנמצת'],ENDS='ץףךןם';
 const kb=(ends)=>`<div class="kb" dir="ltr">${[...ROWS,...(ends?[ENDS]:[])].map((r,i,a)=>`<div>${[...r].map(c=>`<button data-key="${c}" lang="he-IL">${c}</button>`).join('')}${i==2?`<button data-key="del" class="wide" aria-label="Delete">⌫</button>`:''}${ends&&i==3?`<button data-key=" " class="wide">${'רווח'}</button><button data-key="," >,</button><button data-key=".">.</button><button data-key="?">?</button>`:''}</div>`).join('')}</div>`;
 const LAT={e:'ק',r:'ר',t:'א',y:'ט',u:'ו',i:'ן',o:'ם',p:'פ',a:'ש',s:'ד',d:'ג',f:'כ',g:'ע',h:'י',j:'ח',k:'ל',l:'ך',';':'ף',z:'ז',x:'ס',c:'ב',v:'ה',b:'נ',n:'מ',m:'צ',',':'ת','.':'ץ'};
-const NORM={'ם':'מ','ן':'נ','ך':'כ','ף':'פ','ץ':'צ'},norm=s=>[...s.replace(/ /g,'')].map(c=>NORM[c]||c).join('');
+const NORM={'ם':'מ','ן':'נ','ך':'כ','ף':'פ','ץ':'צ'},norm=s=>[...s.replace(/[ ']/g,'')].map(c=>NORM[c]||c).join('');
 
 /* ================= Learn ================= */
 const learn=record('learn',{srs:{},days:{},set:0},()=>{if(open=='learn')drawLearn()});
@@ -102,7 +102,7 @@ function make(level){const vs=f=>A.verbs().filter(v=>v.f[0]&&/^[א-ת]{3,9}$/.te
   // number the squares from the top right, the way Hebrew reads
   best.sort((a,b)=>a[2]-b[2]||a[3]-b[3]);let n=0,seen={};return best.map(w=>{const k=w[2]+','+w[3];if(!seen[k])seen[k]=++n;return{he:w[0],en:w[1],r:w[2],c:w[3],d:w[4],n:seen[k]}})}
 const cells=w=>[...norm(w.he)].map((ch,i)=>({k:w.d?(w.r+i)+','+w.c:w.r+','+(w.c+i),ch}));
-const size=w=>w.he.split(' ').map(x=>x.length).join(', ');
+const size=w=>w.he.split(' ').map(x=>norm(x).length).join(', ');
 const solved=w=>cells(w).every(x=>P().fill[x.k]==x.ch);
 const wordAt=(k,d)=>P().words.find(w=>w.d==d&&cells(w).some(x=>x.k==k));
 function newCross(){P().words=make(cw.v.level);P().fill={};P().shown={};P().won=0;wrong={};const w=P().words[0];at=w.r+','+w.c;dir=w.d;cw.save();drawCross()}
@@ -116,7 +116,7 @@ function drawCross(){const el=$('crossword');if(!P().words){if(!A.verbs().length
   el.innerHTML=`<section class="cmain"><div class="ctop"><div class="levels" role="group" aria-label="Level">${LEVELS.map(l=>`<button data-level="${l[0]}" aria-pressed="${l[0]==cw.v.level}">${L(l[1],l[2])}</button>`).join('')}</div><div class="cbar"><button class="btn" data-a="check">${L('Check','לבדוק')}</button><button class="btn" data-a="letter">${L('Show letter','להראות אות')}</button><button class="btn" data-a="word">${L('Show word','להראות מילה')}</button><button class="btn" data-a="cnew" id="cnew">${L('New puzzle','תשבץ חדש')}</button></div></div>
    <p class="won" id="won" hidden></p><div class="cscroll"><div class="grid" dir="rtl" style="--c:${c1-c0+1};--r:${r1-r0+1}">${h}</div></div>
    <div class="cnow"><button class="btn" data-a="prev" aria-label="Previous clue">‹</button><p id="now"></p><button class="btn" data-a="nextw" aria-label="Next clue">›</button></div>${kb(0)}</section>
-   <aside class="clues"><p class="note">Type the Hebrew word for each English clue. Letters keep their regular shape at the end of a word, so type מ rather than ם. Two numbers, such as (4, 6), mean two words typed with no space.</p><h3>${L('Across','מאוזן')}</h3>${clues(0)}<h3>${L('Down','מאונך')}</h3>${clues(1)}</aside>`;paint()}
+   <aside class="clues"><p class="note">Type the Hebrew word for each English clue. Letters keep their regular shape at the end of a word, so type מ rather than ם. Two numbers, such as (4, 6), mean two words typed with no space. Skip apostrophes, as in ג'ינס.</p><h3>${L('Across','מאוזן')}</h3>${clues(0)}<h3>${L('Down','מאונך')}</h3>${clues(1)}</aside>`;paint()}
 function paint(){const w=wordAt(at,dir)||wordAt(at,dir=1-dir),on=new Set(cells(w).map(x=>x.k));
   document.querySelectorAll('#crossword [data-c]').forEach(b=>{const k=b.dataset.c;b.lastChild.textContent=P().fill[k]||'';b.className=(k==at?'at ':on.has(k)?'on ':'')+(wrong[k]?'bad ':'')+(P().shown[k]?'given':'')});
   let n=0;document.querySelectorAll('#crossword .clue').forEach(b=>{const x=P().words[b.dataset.w],s=solved(x);n+=s;b.classList.toggle('done',s);b.classList.toggle('sel',x==w);b.lastChild.textContent=s?x.he:''});

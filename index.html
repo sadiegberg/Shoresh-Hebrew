@@ -179,11 +179,11 @@ const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6
 function find(){const raw=bare($('q').value.trim().toLowerCase()).replace(/^to /,''),b=$('b').value;
   let a=V.filter(v=>(!b||v.b==b)&&(view!='saved'||st.saved[v.id]));
   if(!raw)return a.map(v=>[v,-1]);
-  const isHe=/[\u05d0-\u05ea]/.test(raw),q=snd(raw),out=[];
+  const isHe=/[\u05d0-\u05ea]/.test(raw),q=snd(raw),out=[],g=raw.match(/^([a-z]{2,})ing$/)?.[1],stems=g?[g,g+'e',g.replace(/(.)\1$/,'$1')]:[]; // running, driving, walking
   for(const v of a){let s=0,m=-1;
     if(isHe){if(v.r==raw)s=60;v.x.forEach((x,k)=>{if(!x)return;const c=x[0]==raw||x[1]==raw?(k==0||k==9?100:90):raw.length>1&&(x[0].startsWith(raw)||x[1].startsWith(raw))?40:0;if(c>s){s=c;m=k}})}
     else{const e=v.en.toLowerCase(),w=e.split(/[^a-z']+/);
-      if(e.split(/[,;(]/).some(y=>y.trim()==raw))s=e.startsWith(raw)?100:95;else if(w.includes(raw))s=80;else if(raw.length>1&&(w.some(y=>y.startsWith(raw))||e.includes(' '+raw)||e.startsWith(raw)))s=60;
+      if(e.split(/[,;(]/).some(y=>y.trim()==raw))s=e.startsWith(raw)?100:95;else if(w.includes(raw))s=80;else if(stems.length&&(m=-1,e.split(/[,;(]/).some(y=>stems.includes(y.trim()))))s=78;else if(w.some(y=>stems.includes(y)))s=70;else if(raw.length>1&&(w.some(y=>y.startsWith(raw))||e.includes(' '+raw)||e.startsWith(raw)))s=60;
       if(q.length>2)v.x.forEach((x,k)=>{if(!x)return;const c=x[2]==q?90:x[2].startsWith(q)?45:0;if(c>s){s=c;m=k}})}
     if(v.id==768&&raw=='took'){s=100;m=6} // irregular past: show "I took"
     if(s)out.push([v,m,s+v.c*5])}
