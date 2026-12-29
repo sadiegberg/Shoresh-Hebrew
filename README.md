@@ -1,6 +1,6 @@
 # Shoresh / שורש
 
-A free Hebrew learning app that runs in your browser. Look up and practise verbs, take a short daily speaking lesson, keep a journal in Hebrew, and solve large crosswords with English clues and Hebrew answers.
+A free Hebrew learning app that runs in your browser. Look up and practice verbs, take a short daily speaking lesson, keep a journal in Hebrew, and solve crosswords with English clues and Hebrew answers.
 
 There is nothing to install, no account and no build step. The tabs, buttons and headings are in English and Hebrew.
 
